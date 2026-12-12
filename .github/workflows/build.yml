@@ -1,0 +1,27 @@
+name: Build PSP EBOOT
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Paketle
+        run: |
+          mkdir -p out/PS4UI
+          cp EBOOT.PBP out/PS4UI/
+
+      - name: Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS4UI
+          path: out
